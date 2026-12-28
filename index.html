@@ -13,7 +13,7 @@
 :root{--bg:#f8fafc;--surface:#fff;--surface-subtle:#f1f5f9;--border:#e2e8f0;--border-strong:#cbd5e1;--text:#0f172a;--text-muted:#64748b;--text-light:#94a3b8;--primary:#4f46e5;--primary-hover:#4338ca;--primary-soft:#eef2ff;--primary-border:#c7d2fe;--emerald:#10b981;--emerald-hover:#059669;--emerald-soft:#ecfdf5;--emerald-text:#047857;--emerald-border:#a7f3d0;--amber:#f59e0b;--amber-soft:#fffbeb;--amber-text:#b45309;--amber-border:#fde68a;--rose:#ef4444;--rose-hover:#dc2626;--rose-soft:#fef2f2;--rose-text:#b91c1c;--rose-border:#fecaca;--radius:14px;--radius-sm:10px;--radius-lg:20px;--shadow-sm:0 1px 2px rgba(15,23,42,.05);--shadow-lg:0 20px 40px rgba(15,23,42,.14)}
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45;min-height:100vh}
-button,input,select{font-family:inherit}
+button,input,select,textarea{font-family:inherit}
 .hidden{display:none!important}
 .num{font-variant-numeric:tabular-nums}
 .container{max-width:1240px;margin:0 auto;padding:0 16px}
@@ -30,6 +30,7 @@ button,input,select{font-family:inherit}
 .btn-icon{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:none;border-radius:8px;background:transparent;color:var(--text-muted);cursor:pointer}
 .btn-icon:hover{background:var(--primary-soft);color:var(--primary)}.btn-icon.danger:hover{background:var(--rose-soft);color:var(--rose)}
 .input,.select{width:100%;padding:9px 12px;font-size:14px;color:var(--text);background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-sm);outline:none}
+textarea.input{resize:vertical;min-height:54px;font-size:13px;line-height:1.4}
 .input:focus,.select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(79,70,229,.14)}
 .label{display:block;font-size:11.5px;font-weight:700;color:#475569;margin-bottom:5px}
 .hint{font-size:11.5px;color:var(--text-muted);margin-top:4px}
@@ -39,6 +40,17 @@ button,input,select{font-family:inherit}
 .badge-rose{background:var(--rose-soft);color:var(--rose-text);border-color:var(--rose-border)}
 .badge-indigo{background:var(--primary-soft);color:var(--primary);border-color:var(--primary-border)}
 .badge-slate{background:var(--surface-subtle);color:var(--text-muted);border-color:var(--border)}
+.id-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;white-space:normal;max-width:270px}
+.id-chip{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:6px;font-size:10.5px;font-weight:700;border:1px solid transparent;cursor:pointer;line-height:1.35;white-space:nowrap;font-variant-numeric:tabular-nums}
+.id-chip:active{transform:scale(.97)}
+.id-chip-store{background:var(--primary-soft);color:var(--primary);border-color:var(--primary-border)}
+.id-chip-pos{background:var(--surface-subtle);color:#334155;border-color:var(--border-strong)}
+.id-chip-dup{background:var(--rose-soft);color:var(--rose-text);border-color:var(--rose-border)}
+.id-preview-wrap{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;align-items:center}
+.chip-rm{border:none;background:transparent;color:inherit;font-weight:800;cursor:pointer;padding:0 0 0 3px;font-size:11.5px;line-height:1;opacity:.75}
+.chip-rm:hover{opacity:1}
+.dup-warn{font-size:11.5px;font-weight:700;color:var(--rose-text);margin-top:5px;background:var(--rose-soft);border:1px solid var(--rose-border);border-radius:8px;padding:6px 10px}
+.dup-banner{background:var(--rose-soft);border:1px solid var(--rose-border);color:var(--rose-text);border-radius:var(--radius);padding:10px 14px;font-size:12.5px;font-weight:600;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .storage-banner{background:var(--amber-soft);border-bottom:1px solid var(--amber-border);color:var(--amber-text);padding:8px 16px;font-size:12px;font-weight:600;text-align:center}
 .legacy-banner{background:var(--primary-soft);border:1px solid var(--primary-border);color:#312e81;border-radius:var(--radius);padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:13px}
 .sync-btn{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;min-height:32px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);color:#334155;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
@@ -78,7 +90,7 @@ button,input,select{font-family:inherit}
 .nav-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px}
 .nav-tab{border:none;background:transparent;padding:10px 8px;font-size:13px;font-weight:700;color:var(--text-muted);border-radius:var(--radius-sm);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
 .nav-tab:hover{background:var(--surface-subtle);color:var(--text)}.nav-tab.active{background:var(--primary);color:#fff}
-@media(max-width:520px){.nav-tab{font-size:12px;gap:4px;padding:9px 4px}.nav-tab svg{display:none}}
+@media(max-width:520px){.nav-tab{font-size:12px;gap:4px;padding:9px 4px}}
 .empty-state{padding:40px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
 .empty-icon{width:54px;height:54px;border-radius:16px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center}
 .steps-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:600px;margin-top:6px}
@@ -112,7 +124,7 @@ button,input,select{font-family:inherit}
 .progress-fill{height:100%;background:var(--primary);border-radius:999px;transition:width .3s ease}
 .kpi-foot{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--text-muted)}
 .toolbar{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
-.search-wrap{flex:1;min-width:190px;max-width:300px}
+.search-wrap{flex:1;min-width:210px;max-width:340px}
 .view-switch{display:inline-flex;background:var(--surface-subtle);border:1px solid var(--border);border-radius:var(--radius-sm);padding:3px}
 .view-switch button{border:none;background:transparent;padding:5px 11px;font-size:12px;font-weight:700;color:var(--text-muted);border-radius:7px;cursor:pointer}
 .view-switch button.active{background:var(--surface);color:var(--primary);box-shadow:var(--shadow-sm)}
@@ -123,7 +135,7 @@ thead th:first-child{text-align:left;position:sticky;left:0;z-index:2;border-rig
 thead th:last-child,tbody td:last-child,tfoot td:last-child{text-align:center}
 tbody td{padding:11px 14px;border-bottom:1px solid var(--surface-subtle);text-align:right;vertical-align:middle}
 tbody tr:hover td{background:#f8fafc}
-tbody td:first-child{text-align:left;position:sticky;left:0;background:var(--surface);z-index:1;border-right:1px solid var(--border)}
+tbody td:first-child{text-align:left;position:sticky;left:0;background:var(--surface);z-index:1;border-right:1px solid var(--border);min-width:190px}
 tbody tr:hover td:first-child{background:#f8fafc}
 tfoot td{background:var(--surface-subtle);border-top:2px solid var(--border-strong);padding:12px 14px;font-weight:800;text-align:right}
 tfoot td:first-child{text-align:left;position:sticky;left:0;background:var(--surface-subtle);z-index:2;border-right:1px solid var(--border-strong)}
@@ -143,10 +155,12 @@ td:hover .copy-mini,.copy-mini:focus{opacity:1}.copy-mini:hover{color:var(--prim
 .history-day-bar{background:var(--bg);border-bottom:1px solid var(--border)}
 .history-row{border-bottom:1px solid var(--surface-subtle)}.history-row:last-child{border-bottom:none}
 .modal-backdrop{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.55);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
-.modal-box{width:100%;max-width:520px;background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border);box-shadow:var(--shadow-lg);overflow:hidden;margin:auto}
-.modal-head{padding:16px 20px;background:var(--bg);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px}
-.modal-head h2{margin:0;font-size:16.5px;font-weight:800}.modal-body{padding:18px 20px}
-.modal-foot{padding:14px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px}
+.modal-box{width:100%;max-width:540px;background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border);box-shadow:var(--shadow-lg);overflow:hidden;margin:auto;max-height:92vh;display:flex;flex-direction:column}
+.modal-box form{display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.modal-head{padding:16px 20px;background:var(--bg);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
+.modal-head h2{margin:0;font-size:16.5px;font-weight:800}
+.modal-body{padding:18px 20px;overflow-y:auto}
+.modal-foot{padding:14px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;flex-shrink:0}
 .grid-2,.backup-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(max-width:520px){.grid-2,.backup-grid{grid-template-columns:1fr}}
 .collapsible-box{margin-top:12px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px}
@@ -156,7 +170,7 @@ td:hover .copy-mini,.copy-mini:focus{opacity:1}.copy-mini:hover{color:var(--prim
 .backup-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
 .backup-card h3{margin:0;font-size:14px;font-weight:700}.backup-card p{margin:4px 0 0;font-size:12px;color:var(--text-muted)}
 .toast-container{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
-.toast{padding:10px 18px;border-radius:999px;color:#fff;font-size:13px;font-weight:600;box-shadow:var(--shadow-lg);pointer-events:auto;transition:opacity .25s,transform .25s}
+.toast{padding:10px 18px;border-radius:999px;color:#fff;font-size:13px;font-weight:600;box-shadow:var(--shadow-lg);pointer-events:auto;transition:opacity .25s,transform .25s;max-width:92vw;text-align:center}
 .toast-success{background:var(--emerald-text)}.toast-error{background:var(--rose-text)}.toast-info{background:#1e293b}
 </style>
 </head>
@@ -241,6 +255,8 @@ td:hover .copy-mini,.copy-mini:focus{opacity:1}.copy-mini:hover{color:var(--prim
       </div>
     </div>
 
+    <div id="dupBanner" class="dup-banner hidden"></div>
+
     <section class="card month-bar">
       <div class="month-switcher">
         <div class="stepper">
@@ -266,13 +282,13 @@ td:hover .copy-mini,.copy-mini:focus{opacity:1}.copy-mini:hover{color:var(--prim
       <div class="empty-icon"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35"/></svg></div>
       <div>
         <h2 style="margin:0;font-size:18px;font-weight:800;">Start Tracking Your Store Sales</h2>
-        <p style="margin:5px 0 0;font-size:13px;color:var(--text-muted);">Set up your stores in seconds &mdash; everything syncs to the cloud automatically.</p>
+        <p style="margin:5px 0 0;font-size:13px;color:var(--text-muted);">Set up your stores with Store IDs &amp; POS IDs &mdash; synced to the cloud automatically.</p>
       </div>
       <button id="emptyAddStoreBtn" type="button" class="btn btn-primary" style="padding:11px 22px;font-size:14px;">+ Add Your First Store</button>
       <div class="steps-row">
-        <div class="step-box"><div class="step-num">1</div><div class="step-title">Add Stores</div><div class="step-desc">Enter store name &amp; monthly target (e.g. 5L).</div></div>
+        <div class="step-box"><div class="step-num">1</div><div class="step-title">Add Stores &amp; IDs</div><div class="step-desc">Enter name, Store IDs, POS IDs &amp; target (e.g. 5L).</div></div>
         <div class="step-box"><div class="step-num">2</div><div class="step-title">Enter Daily Sales</div><div class="step-desc">Update Achievement, NBFC, Paytm &amp; Apple daily.</div></div>
-        <div class="step-box"><div class="step-num">3</div><div class="step-title">Live Cloud Sync</div><div class="step-desc">View totals &amp; WhatsApp reports on laptop &amp; phone.</div></div>
+        <div class="step-box"><div class="step-num">3</div><div class="step-title">Live Cloud Sync</div><div class="step-desc">Search by ID, spot duplicates &amp; copy WhatsApp reports.</div></div>
       </div>
     </section>
 
@@ -294,7 +310,7 @@ td:hover .copy-mini,.copy-mini:focus{opacity:1}.copy-mini:hover{color:var(--prim
           <button id="saveAllDailyBtn" type="button" class="btn btn-emerald btn-sm">Save All Stores</button>
         </div>
       </div>
-      <div style="font-size:12px;color:var(--text-muted);padding:0 4px;">Tip: Enter a number and tap <strong>&#8377; / K / L / Cr</strong>, or type directly like <strong>2L 50K</strong> or <strong>1.5Cr</strong>.</div>
+      <div style="font-size:12px;color:var(--text-muted);padding:0 4px;">Tip: Tap any <strong>ID / POS chip</strong> to copy it. Enter amounts using <strong>&#8377; / K / L / Cr</strong> or type like <strong>2L 50K</strong>.</div>
       <div id="dailyEntryList" class="daily-grid"></div>
     </section>
 
@@ -331,7 +347,7 @@ td:hover .copy-mini,.copy-mini:focus{opacity:1}.copy-mini:hover{color:var(--prim
 
       <div class="card" style="overflow:hidden;">
         <div class="toolbar">
-          <div class="search-wrap"><input id="searchInput" class="input" type="text" placeholder="Search store name..."></div>
+          <div class="search-wrap"><input id="searchInput" class="input" type="text" placeholder="Search store name, Store ID, POS ID..."></div>
           <div class="toolbar-right">
             <select id="sortSelect" class="select" style="width:auto;font-size:13px;">
               <option value="default">Sort: Default</option>
@@ -355,7 +371,7 @@ td:hover .copy-mini,.copy-mini:focus{opacity:1}.copy-mini:hover{color:var(--prim
         <div id="monthlyNoMatch" class="hidden" style="padding:36px;text-align:center;color:var(--text-muted);font-size:14px;">No stores match your search.</div>
         <div id="tableViewContainer" class="table-wrap">
           <table>
-            <thead><tr><th>Store Name</th><th>Target (&#8377;)</th><th>Achievement (&#8377;)</th><th>Last Month (&#8377;)</th><th>NBFC (&#8377;)</th><th>Last Month NBFC</th><th>Paytm (&#8377;)</th><th>Last Month Paytm</th><th>Apple Count</th><th>Last Month Apple</th><th>Actions</th></tr></thead>
+            <thead><tr><th>Store Name &amp; IDs</th><th>Target (&#8377;)</th><th>Achievement (&#8377;)</th><th>Last Month (&#8377;)</th><th>NBFC (&#8377;)</th><th>Last Month NBFC</th><th>Paytm (&#8377;)</th><th>Last Month Paytm</th><th>Apple Count</th><th>Last Month Apple</th><th>Actions</th></tr></thead>
             <tbody id="storeTableBody"></tbody>
             <tfoot id="storeTableFooter"></tfoot>
           </table>
@@ -373,7 +389,7 @@ td:hover .copy-mini,.copy-mini:focus{opacity:1}.copy-mini:hover{color:var(--prim
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
           <label for="historyStoreFilter" style="font-size:12px;font-weight:700;color:var(--text-muted);">Store:</label>
-          <select id="historyStoreFilter" class="select" style="width:auto;font-size:13px;"><option value="all">All Stores</option></select>
+          <select id="historyStoreFilter" class="select" style="width:auto;font-size:13px;max-width:260px;"><option value="all">All Stores</option></select>
         </div>
       </div>
       <div id="historyList" class="history-list"></div>
@@ -388,7 +404,22 @@ td:hover .copy-mini,.copy-mini:focus{opacity:1}.copy-mini:hover{color:var(--prim
     <form id="storeForm" novalidate>
       <div class="modal-body">
         <input type="hidden" id="storeIdInput">
-        <div class="form-group"><label class="label" for="storeNameInput">Store Name *</label><input id="storeNameInput" class="input" type="text" placeholder="e.g., Kukatpally Branch" required></div>
+        <div class="form-group"><label class="label" for="storeNameInput">Store Name *</label><input id="storeNameInput" class="input" type="text" placeholder="e.g., Bajaj Electronics KPHB" required></div>
+
+        <div class="form-group">
+          <label class="label" for="storeIdsInput">Store ID(s) <span style="font-weight:500;color:var(--text-muted);">(optional &mdash; comma, tab or new line)</span></label>
+          <textarea id="storeIdsInput" class="input num" rows="2" placeholder="e.g., 7948, 1329118"></textarea>
+          <div id="storeIdsPreview" class="id-preview-wrap"></div>
+          <div id="storeIdsDupWarn" class="dup-warn hidden"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="label" for="posIdsInput">POS ID(s) <span style="font-weight:500;color:var(--text-muted);">(optional &mdash; multiple machines supported)</span></label>
+          <textarea id="posIdsInput" class="input num" rows="2" placeholder="e.g., POS101, POS102, POS103"></textarea>
+          <div id="posIdsPreview" class="id-preview-wrap"></div>
+          <div id="posIdsDupWarn" class="dup-warn hidden"></div>
+        </div>
+
         <div class="form-group">
           <label class="label" id="storeTargetLabel" for="storeTargetInput">Target for Month (&#8377;)</label>
           <div class="smart-amount" data-smart-amount data-unit="1">
@@ -430,9 +461,9 @@ td:hover .copy-mini,.copy-mini:focus{opacity:1}.copy-mini:hover{color:var(--prim
     <div class="modal-head"><h2>Data &amp; Backup</h2><button id="closeBackupModalBtn" type="button" class="btn-icon">&#10005;</button></div>
     <div class="modal-body">
       <div class="backup-grid">
-        <div class="backup-card"><div><h3>Export Monthly CSV</h3><p>Download 11-column summary for Excel.</p></div><button id="exportMonthlyCsvBtn" type="button" class="btn btn-outline btn-sm">Download Monthly CSV</button></div>
-        <div class="backup-card"><div><h3>Export Daily CSV</h3><p>Download date-wise daily entries.</p></div><button id="exportDailyCsvBtn" type="button" class="btn btn-outline btn-sm">Download Daily CSV</button></div>
-        <div class="backup-card"><div><h3>Download Full Backup</h3><p>Save all data as a safe .json file.</p></div><button id="backupJsonBtn" type="button" class="btn btn-primary btn-sm">Download Backup (.json)</button></div>
+        <div class="backup-card"><div><h3>Export Monthly CSV</h3><p>Summary with Store IDs &amp; POS IDs for Excel.</p></div><button id="exportMonthlyCsvBtn" type="button" class="btn btn-outline btn-sm">Download Monthly CSV</button></div>
+        <div class="backup-card"><div><h3>Export Daily CSV</h3><p>Date-wise daily entries with IDs.</p></div><button id="exportDailyCsvBtn" type="button" class="btn btn-outline btn-sm">Download Daily CSV</button></div>
+        <div class="backup-card"><div><h3>Download Full Backup</h3><p>Save all stores, IDs &amp; logs as .json.</p></div><button id="backupJsonBtn" type="button" class="btn btn-primary btn-sm">Download Backup (.json)</button></div>
         <div class="backup-card"><div><h3>Restore from Backup</h3><p>Load a .json backup and sync to cloud.</p></div><button id="restoreJsonBtn" type="button" class="btn btn-soft btn-sm">Restore Backup (.json)</button><input id="restoreJsonInput" type="file" accept="application/json,.json" class="hidden"></div>
       </div>
     </div>
@@ -485,6 +516,50 @@ function findLegacyLocalData(email){
     }
   }
   return null;
+}
+
+// Store ID & POS ID helpers
+function parseIdList(val){
+  if(Array.isArray(val)) val = val.join(',');
+  if(!val) return [];
+  var seen = {}, out = [];
+  String(val).split(/[,;\n\r\t]+/).forEach(function(part){
+    var t = part.trim();
+    if(!t) return;
+    var k = t.toLowerCase();
+    if(!seen[k]){ seen[k] = true; out.push(t); }
+  });
+  return out;
+}
+function getStoreIds(s){
+  if(!s) return [];
+  if(Array.isArray(s.storeIds)) return parseIdList(s.storeIds);
+  if(s.storeId) return parseIdList(s.storeId);
+  return [];
+}
+function getPosIds(s){
+  if(!s) return [];
+  if(Array.isArray(s.posIds)) return parseIdList(s.posIds);
+  if(s.posId) return parseIdList(s.posId);
+  return [];
+}
+function getDuplicateIdMap(getter){
+  var owners = {};
+  stores.forEach(function(s){
+    getter(s).forEach(function(raw){
+      var k = raw.toLowerCase();
+      if(!owners[k]) owners[k] = [];
+      if(owners[k].indexOf(s.storeName) === -1) owners[k].push(s.storeName);
+    });
+  });
+  var dups = {};
+  Object.keys(owners).forEach(function(k){
+    if(owners[k].length > 1) dups[k] = owners[k];
+  });
+  return dups;
+}
+function csvCell(v){
+  return '"' + String(v===null||v===undefined?'':v).replace(/"/g,'""') + '"';
 }
 
 function parseAmount(val, selectedUnit){
@@ -572,17 +647,25 @@ function setSmartAmountUnit(w, unit){
   updateSmartPreview(w);
 }
 
+function renderIdChipsHTML(s, dupStoreMap, dupPosMap){
+  var sIds = getStoreIds(s), pIds = getPosIds(s);
+  if(!sIds.length && !pIds.length) return '';
+  var parts = [];
+  sIds.forEach(function(id){
+    var isDup = Boolean(dupStoreMap && dupStoreMap[id.toLowerCase()]);
+    var ttl = isDup ? ('Duplicate Store ID in: '+dupStoreMap[id.toLowerCase()].join(', ')+' (tap to copy)') : 'Tap to copy Store ID';
+    parts.push('<button type="button" class="id-chip '+(isDup?'id-chip-dup':'id-chip-store')+'" data-copy="'+esc(id)+'" data-label="Copied ID: '+esc(id)+'" title="'+esc(ttl)+'">'+(isDup?'&#9888; ID: ':'ID: ')+esc(id)+'</button>');
+  });
+  pIds.forEach(function(pid){
+    var isDup = Boolean(dupPosMap && dupPosMap[pid.toLowerCase()]);
+    var ttl = isDup ? ('Duplicate POS ID in: '+dupPosMap[pid.toLowerCase()].join(', ')+' (tap to copy)') : 'Tap to copy POS ID';
+    parts.push('<button type="button" class="id-chip '+(isDup?'id-chip-dup':'id-chip-pos')+'" data-copy="'+esc(pid)+'" data-label="Copied POS: '+esc(pid)+'" title="'+esc(ttl)+'">'+(isDup?'&#9888; POS: ':'POS: ')+esc(pid)+'</button>');
+  });
+  return '<div class="id-chips">'+parts.join('')+'</div>';
+}
+
 document.addEventListener('DOMContentLoaded', function(){
   if(!storageOk) document.getElementById('storageBanner').classList.remove('hidden');
-
-  document.addEventListener('click', function(e){
-    var pill = e.target.closest('button[data-set-unit]');
-    if(pill){ var w = pill.closest('[data-smart-amount]'); if(w) setSmartAmountUnit(w, pill.getAttribute('data-set-unit')); }
-  });
-  document.addEventListener('input', function(e){
-    var w = e.target.closest && e.target.closest('[data-smart-amount]');
-    if(w) updateSmartPreview(w);
-  });
 
   var $ = function(id){ return document.getElementById(id); };
   var authScreen=$('authScreen'), appShell=$('appShell'), tabSignIn=$('tabSignIn'), tabSignUp=$('tabSignUp');
@@ -591,7 +674,7 @@ document.addEventListener('DOMContentLoaded', function(){
   var authSubmitBtn=$('authSubmitBtn'), eyeOpen=$('eyeOpen'), eyeClosed=$('eyeClosed');
   var eyeConfirmOpen=$('eyeConfirmOpen'), eyeConfirmClosed=$('eyeConfirmClosed');
   var userEmailBadge=$('userEmailBadge'), syncStatusBtn=$('syncStatusBtn'), syncText=$('syncText');
-  var legacyBanner=$('legacyBanner'), legacyBannerText=$('legacyBannerText');
+  var legacyBanner=$('legacyBanner'), legacyBannerText=$('legacyBannerText'), dupBanner=$('dupBanner');
   var activeMonthInput=$('activeMonthInput'), formattedMonthLabel=$('formattedMonthLabel');
   var activeDateInput=$('activeDateInput'), formattedDateLabel=$('formattedDateLabel');
   var navTabDaily=$('navTabDaily'), navTabMonthly=$('navTabMonthly'), navTabHistory=$('navTabHistory');
@@ -605,6 +688,8 @@ document.addEventListener('DOMContentLoaded', function(){
   var historyStoreFilter=$('historyStoreFilter'), historyList=$('historyList');
   var storeModal=$('storeModal'), storeModalTitle=$('storeModalTitle'), storeForm=$('storeForm');
   var storeIdInput=$('storeIdInput'), storeNameInput=$('storeNameInput'), storeTargetLabel=$('storeTargetLabel');
+  var storeIdsInput=$('storeIdsInput'), storeIdsPreview=$('storeIdsPreview'), storeIdsDupWarn=$('storeIdsDupWarn');
+  var posIdsInput=$('posIdsInput'), posIdsPreview=$('posIdsPreview'), posIdsDupWarn=$('posIdsDupWarn');
   var storeTargetInput=$('storeTargetInput'), manualLmDetails=$('manualLmDetails'), manualLmSummary=$('manualLmSummary');
   var lmAchInput=$('lmAchInput'), lmNbfcInput=$('lmNbfcInput'), lmPaytmInput=$('lmPaytmInput'), lmAppleInput=$('lmAppleInput');
   var targetsModal=$('targetsModal'), targetsModalTitle=$('targetsModalTitle'), targetsForm=$('targetsForm'), targetsList=$('targetsList');
@@ -632,6 +717,66 @@ document.addEventListener('DOMContentLoaded', function(){
       navigator.clipboard.writeText(text).then(function(){ showToast(label||'Copied!','success'); }, function(){ fallbackCopy(text,label); });
     } else fallbackCopy(text, label);
   }
+
+  document.addEventListener('click', function(e){
+    var pill = e.target.closest('button[data-set-unit]');
+    if(pill){ var w = pill.closest('[data-smart-amount]'); if(w) setSmartAmountUnit(w, pill.getAttribute('data-set-unit')); return; }
+    var rm = e.target.closest('button[data-rm-field]');
+    if(rm){
+      var fld = rm.getAttribute('data-rm-field'), val = rm.getAttribute('data-rm-val');
+      var el = fld === 'storeIds' ? storeIdsInput : posIdsInput;
+      el.value = parseIdList(el.value).filter(function(x){ return x.toLowerCase() !== val.toLowerCase(); }).join(', ');
+      updateModalIdPreviews();
+      return;
+    }
+    var cb = e.target.closest('button[data-copy]');
+    if(cb){ copyText(cb.getAttribute('data-copy'), cb.getAttribute('data-label') || 'Copied!'); return; }
+  });
+  document.addEventListener('input', function(e){
+    var w = e.target.closest && e.target.closest('[data-smart-amount]');
+    if(w) updateSmartPreview(w);
+  });
+
+  function updateModalIdPreviews(){
+    var curId = storeIdInput.value.trim();
+    var otherStores = stores.filter(function(s){ return s.id !== curId; });
+
+    function refreshField(inputEl, prevEl, warnEl, fieldKey, getter, chipClass, labelName){
+      var list = parseIdList(inputEl.value);
+      var dupMsgs = [];
+      if(!list.length){
+        prevEl.innerHTML = '';
+        warnEl.classList.add('hidden');
+        return;
+      }
+      var otherMap = {};
+      otherStores.forEach(function(s){
+        getter(s).forEach(function(id){
+          var k = id.toLowerCase();
+          if(!otherMap[k]) otherMap[k] = [];
+          if(otherMap[k].indexOf(s.storeName) === -1) otherMap[k].push(s.storeName);
+        });
+      });
+      var countTag = '<span class="badge badge-slate num">'+list.length+' '+labelName+(list.length===1?'':'s')+'</span>';
+      var chips = list.map(function(id){
+        var matches = otherMap[id.toLowerCase()];
+        if(matches) dupMsgs.push(id+' (already in: '+matches.join(', ')+')');
+        return '<span class="id-chip '+(matches?'id-chip-dup':chipClass)+'">'+(matches?'&#9888; ':'')+esc(id)+'<button type="button" class="chip-rm" data-rm-field="'+fieldKey+'" data-rm-val="'+esc(id)+'" aria-label="Remove">&#10005;</button></span>';
+      }).join('');
+      prevEl.innerHTML = countTag + chips;
+      if(dupMsgs.length){
+        warnEl.textContent = 'Duplicate '+labelName+': '+dupMsgs.join(' | ');
+        warnEl.classList.remove('hidden');
+      } else {
+        warnEl.classList.add('hidden');
+      }
+    }
+
+    refreshField(storeIdsInput, storeIdsPreview, storeIdsDupWarn, 'storeIds', getStoreIds, 'id-chip-store', 'Store ID');
+    refreshField(posIdsInput, posIdsPreview, posIdsDupWarn, 'posIds', getPosIds, 'id-chip-pos', 'POS ID');
+  }
+  storeIdsInput.addEventListener('input', updateModalIdPreviews);
+  posIdsInput.addEventListener('input', updateModalIdPreviews);
 
   function setSyncStatus(state, label){
     syncStatusBtn.classList.remove('synced','syncing','offline');
@@ -791,7 +936,7 @@ document.addEventListener('DOMContentLoaded', function(){
   function clearAppToAuth(){
     unsubscribeRealtime(); session=null; stores=[]; dailyLogs=[];
     lastCloudUpdatedAt=null; lastSyncedHash=''; hasUnsynced=false; isSaving=false; pendingSave=false;
-    legacyBanner.classList.add('hidden'); appShell.classList.add('hidden'); authScreen.classList.remove('hidden');
+    legacyBanner.classList.add('hidden'); dupBanner.classList.add('hidden'); appShell.classList.add('hidden'); authScreen.classList.remove('hidden');
     setAuthMode('signin');
   }
   function signOut(){
@@ -873,7 +1018,8 @@ document.addEventListener('DOMContentLoaded', function(){
     return stores.map(function(s){
       var c=cur[s.id]||{ach:0,nbfc:0,paytm:0,apple:0}, p=prev[s.id], m=(s.monthlyLastMonth&&s.monthlyLastMonth[ym])||{}, auto=Boolean(p&&p.has);
       return {
-        id:s.id, storeName:s.storeName, target:getStoreTarget(s,ym),
+        id:s.id, storeName:s.storeName, storeIds:getStoreIds(s), posIds:getPosIds(s),
+        target:getStoreTarget(s,ym),
         achievement:c.ach, nbfc:c.nbfc, paytm:c.paytm, appleCount:c.apple,
         lastMonth:auto?p.ach:parseAmount(m.achievement), lastMonthNbfc:auto?p.nbfc:parseAmount(m.nbfc),
         lastMonthPaytm:auto?p.paytm:parseAmount(m.paytm), lastMonthApple:auto?p.apple:parseAmount(m.appleCount),
@@ -896,7 +1042,11 @@ document.addEventListener('DOMContentLoaded', function(){
   // REPORTS
   function fmtStoreReport(r){
     var p=r.target>0?((r.achievement/r.target)*100).toFixed(1):'0.0';
-    return ['\uD83D\uDCCA *'+r.storeName+'* ('+formatMonthLabel(activeMonth)+')','\u2022 Target: '+formatMoneyText(r.target),'\u2022 Achievement: '+formatMoneyText(r.achievement)+' ('+p+'%)','\u2022 Last Month: '+formatMoneyText(r.lastMonth),'\u2022 NBFC: '+formatMoneyText(r.nbfc)+' (LM: '+formatMoneyText(r.lastMonthNbfc)+')','\u2022 Paytm: '+formatMoneyText(r.paytm)+' (LM: '+formatMoneyText(r.lastMonthPaytm)+')','\u2022 Apple Count: '+formatInt(r.appleCount)+' (LM: '+formatInt(r.lastMonthApple)+')'].join('\n');
+    var lines=['\uD83D\uDCCA *'+r.storeName+'* ('+formatMonthLabel(activeMonth)+')'];
+    if(r.storeIds && r.storeIds.length) lines.push('\u2022 Store ID: '+r.storeIds.join(', '));
+    if(r.posIds && r.posIds.length) lines.push('\u2022 POS IDs: '+r.posIds.join(', '));
+    lines.push('\u2022 Target: '+formatMoneyText(r.target),'\u2022 Achievement: '+formatMoneyText(r.achievement)+' ('+p+'%)','\u2022 Last Month: '+formatMoneyText(r.lastMonth),'\u2022 NBFC: '+formatMoneyText(r.nbfc)+' (LM: '+formatMoneyText(r.lastMonthNbfc)+')','\u2022 Paytm: '+formatMoneyText(r.paytm)+' (LM: '+formatMoneyText(r.lastMonthPaytm)+')','\u2022 Apple Count: '+formatInt(r.appleCount)+' (LM: '+formatInt(r.lastMonthApple)+')');
+    return lines.join('\n');
   }
   function fmtTotalsReport(t, cnt){
     var p=t.target>0?((t.achievement/t.target)*100).toFixed(1):'0.0';
@@ -909,13 +1059,19 @@ document.addEventListener('DOMContentLoaded', function(){
       var l=dl.find(function(x){ return x.storeId===s.id; });
       var a=l?parseAmount(l.achievement):0, n=l?parseAmount(l.nbfc):0, p=l?parseAmount(l.paytm):0, ap=l?parseAmount(l.appleCount):0;
       tA+=a; tN+=n; tP+=p; tAp+=ap;
-      lines.push('\uD83C\uDFEA *'+s.storeName+'*','\u2022 Ach: '+formatMoneyText(a)+' | NBFC: '+formatMoneyText(n)+' | Paytm: '+formatMoneyText(p)+' | Apple: '+formatInt(ap));
+      var sIds=getStoreIds(s), idTxt=sIds.length?' (ID: '+sIds.join(', ')+')':'';
+      lines.push('\uD83C\uDFEA *'+s.storeName+'*'+idTxt,'\u2022 Ach: '+formatMoneyText(a)+' | NBFC: '+formatMoneyText(n)+' | Paytm: '+formatMoneyText(p)+' | Apple: '+formatInt(ap));
     });
     lines.push('','\u2705 *DAY TOTAL*: Ach '+formatMoneyText(tA)+' | NBFC '+formatMoneyText(tN)+' | Paytm '+formatMoneyText(tP)+' | Apple '+formatInt(tAp));
     return lines.join('\n');
   }
   function fmtStoreDayReport(st, d, l){
-    return '\uD83C\uDFEA *'+st.storeName+'* ('+formatDateDDMMYYYY(d)+')\n\u2022 Achievement: '+formatMoneyText(l?l.achievement:0)+'\n\u2022 NBFC: '+formatMoneyText(l?l.nbfc:0)+'\n\u2022 Paytm: '+formatMoneyText(l?l.paytm:0)+'\n\u2022 Apple Count: '+formatInt(l?l.appleCount:0);
+    var lines=['\uD83C\uDFEA *'+st.storeName+'* ('+formatDateDDMMYYYY(d)+')'];
+    var sIds=getStoreIds(st), pIds=getPosIds(st);
+    if(sIds.length) lines.push('\u2022 Store ID: '+sIds.join(', '));
+    if(pIds.length) lines.push('\u2022 POS IDs: '+pIds.join(', '));
+    lines.push('\u2022 Achievement: '+formatMoneyText(l?l.achievement:0),'\u2022 NBFC: '+formatMoneyText(l?l.nbfc:0),'\u2022 Paytm: '+formatMoneyText(l?l.paytm:0),'\u2022 Apple Count: '+formatInt(l?l.appleCount:0));
+    return lines.join('\n');
   }
 
   // MODALS
@@ -927,11 +1083,17 @@ document.addEventListener('DOMContentLoaded', function(){
     storeModal.querySelectorAll('[data-smart-amount]').forEach(function(w){ setSmartAmountUnit(w,'1'); });
     if(st){
       storeModalTitle.textContent='Edit Store'; storeIdInput.value=st.id; storeNameInput.value=st.storeName;
+      storeIdsInput.value = getStoreIds(st).join(', ');
+      posIdsInput.value = getPosIds(st).join(', ');
       storeTargetInput.value = getStoreTarget(st, activeMonth)||'';
       var lm=(st.monthlyLastMonth&&st.monthlyLastMonth[activeMonth])||{};
       lmAchInput.value=lm.achievement||''; lmNbfcInput.value=lm.nbfc||''; lmPaytmInput.value=lm.paytm||''; lmAppleInput.value=lm.appleCount||'';
       if(lm.achievement||lm.nbfc||lm.paytm||lm.appleCount) manualLmDetails.open=true;
-    } else { storeModalTitle.textContent='Add Store'; storeIdInput.value=''; }
+    } else {
+      storeModalTitle.textContent='Add Store'; storeIdInput.value='';
+      storeIdsInput.value=''; posIdsInput.value='';
+    }
+    updateModalIdPreviews();
     storeModal.querySelectorAll('[data-smart-amount]').forEach(updateSmartPreview);
     storeModal.classList.remove('hidden');
     setTimeout(function(){ storeNameInput.focus(); }, 30);
@@ -947,7 +1109,15 @@ document.addEventListener('DOMContentLoaded', function(){
     mt[activeMonth]=getSmartAmountValue(storeTargetInput);
     var mlm=ex&&ex.monthlyLastMonth?Object.assign({},ex.monthlyLastMonth):{};
     mlm[activeMonth]={ achievement:getSmartAmountValue(lmAchInput), nbfc:getSmartAmountValue(lmNbfcInput), paytm:getSmartAmountValue(lmPaytmInput), appleCount:parseAmount(lmAppleInput.value) };
-    var obj={ id:ex?ex.id:genId('st'), storeName:name, monthlyTargets:mt, monthlyLastMonth:mlm, updatedAt:Date.now() };
+    var obj={
+      id:ex?ex.id:genId('st'),
+      storeName:name,
+      storeIds:parseIdList(storeIdsInput.value),
+      posIds:parseIdList(posIdsInput.value),
+      monthlyTargets:mt,
+      monthlyLastMonth:mlm,
+      updatedAt:Date.now()
+    };
     if(ex) stores[stores.findIndex(function(s){ return s.id===ex.id; })]=obj; else stores.push(obj);
     saveData(); closeStoreModal(); renderAll(); showToast(ex?'Store updated!':'Store added!','success');
   });
@@ -956,7 +1126,8 @@ document.addEventListener('DOMContentLoaded', function(){
     if(stores.length===0){ showToast('Add a store first.','info'); return; }
     targetsModalTitle.textContent='Set Targets \u2014 '+formatMonthLabel(activeMonth);
     targetsList.innerHTML = stores.map(function(s){
-      return '<div class="target-row"><strong style="font-size:13.5px;">'+esc(s.storeName)+'</strong>'+buildSmartAmountHTML({ value:getStoreTarget(s,activeMonth)||'', placeholder:'e.g. 5L', dataAttr:'data-t-store="'+esc(s.id)+'"' })+'</div>';
+      var sIds=getStoreIds(s), sub=sIds.length?'<div style="font-size:11px;color:var(--text-muted);">ID: '+esc(sIds.join(', '))+'</div>':'';
+      return '<div class="target-row"><div><strong style="font-size:13.5px;">'+esc(s.storeName)+'</strong>'+sub+'</div>'+buildSmartAmountHTML({ value:getStoreTarget(s,activeMonth)||'', placeholder:'e.g. 5L', dataAttr:'data-t-store="'+esc(s.id)+'"' })+'</div>';
     }).join('');
     targetsModal.classList.remove('hidden');
   }
@@ -999,14 +1170,26 @@ document.addEventListener('DOMContentLoaded', function(){
     });
   }
 
+  // DUPLICATE BANNER
+  function renderDuplicateBanner(dupStoreMap, dupPosMap){
+    var sKeys=Object.keys(dupStoreMap), pKeys=Object.keys(dupPosMap);
+    if(!sKeys.length && !pKeys.length){ dupBanner.classList.add('hidden'); return; }
+    var msgs=[];
+    sKeys.forEach(function(k){ msgs.push('Store ID '+k.toUpperCase()+' ('+dupStoreMap[k].join(', ')+')'); });
+    pKeys.forEach(function(k){ msgs.push('POS ID '+k.toUpperCase()+' ('+dupPosMap[k].join(', ')+')'); });
+    dupBanner.innerHTML='<span>&#9888; <strong>Duplicate IDs found:</strong> '+esc(msgs.join(' \u2022 '))+'</span>';
+    dupBanner.classList.remove('hidden');
+  }
+
   // RENDERERS
-  function renderDaily(){
+  function renderDaily(dupStoreMap, dupPosMap){
     var dl=dailyLogs.filter(function(l){ return l.date===activeDate; }), mtdRows=getMonthlyRows(activeMonth);
     dailyEntryList.innerHTML = stores.map(function(s){
       var ex=dl.find(function(l){ return l.storeId===s.id; }), mtd=mtdRows.find(function(r){ return r.id===s.id; });
       return '<div class="card daily-card" data-daily-card="'+esc(s.id)+'">'
         +'<div class="daily-card-head"><div><strong style="font-size:15px;">'+esc(s.storeName)+'</strong>'
-        +'<div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:6px;"><span class="badge badge-indigo num">MTD: '+formatMoneyText(mtd?mtd.achievement:0)+'</span>'
+        +renderIdChipsHTML(s, dupStoreMap, dupPosMap)
+        +'<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;"><span class="badge badge-indigo num">MTD: '+formatMoneyText(mtd?mtd.achievement:0)+'</span>'
         +(ex?'<span class="badge badge-emerald">Saved &#10003;</span>':'<span class="badge badge-slate">Not Saved</span>')+'</div></div>'
         +'<div style="font-size:11.5px;color:var(--text-muted);text-align:right;">'+formatShortMonth(activeMonth)+' Target<br><strong class="num" style="color:var(--text);">'+formatMoneyText(getStoreTarget(s,activeMonth))+'</strong></div></div>'
         +'<div class="daily-inputs">'
@@ -1043,7 +1226,13 @@ document.addEventListener('DOMContentLoaded', function(){
 
   function getFilteredRows(){
     var q=searchInput.value.trim().toLowerCase();
-    var rows=getMonthlyRows(activeMonth).filter(function(r){ return r.storeName.toLowerCase().indexOf(q)!==-1; });
+    var rows=getMonthlyRows(activeMonth).filter(function(r){
+      if(!q) return true;
+      if(r.storeName.toLowerCase().indexOf(q)!==-1) return true;
+      if(r.storeIds.some(function(x){ return x.toLowerCase().indexOf(q)!==-1; })) return true;
+      if(r.posIds.some(function(x){ return x.toLowerCase().indexOf(q)!==-1; })) return true;
+      return false;
+    });
     var s=sortSelect.value;
     if(s==='name-asc') rows.sort(function(a,b){ return a.storeName.localeCompare(b.storeName); });
     else if(s==='target-desc') rows.sort(function(a,b){ return b.target-a.target; });
@@ -1055,6 +1244,7 @@ document.addEventListener('DOMContentLoaded', function(){
     return '<div class="cell-copy"><span class="num">'+html+'</span><button type="button" class="copy-mini" data-copy="'+esc(cv)+'" data-label="'+esc(lbl)+'" title="Copy">&#128203;</button></div>';
   }
   function renderMonthly(){
+    var dupStoreMap=getDuplicateIdMap(getStoreIds), dupPosMap=getDuplicateIdMap(getPosIds);
     var rows=getFilteredRows(), tot=computeTotals(rows);
     fmtBothBtn.classList.toggle('active', displayFormat==='both');
     fmtFullBtn.classList.toggle('active', displayFormat==='full');
@@ -1069,7 +1259,7 @@ document.addEventListener('DOMContentLoaded', function(){
       storeTableBody.innerHTML = rows.map(function(r){
         var achCell='<div class="stack-right">'+formatMoneyHTML(r.achievement,true)+pctBadge(r.achievement,r.target)+'</div>';
         var lmTag=r.lastMonthAuto?'<span class="badge badge-indigo" style="font-size:10px;padding:1px 6px;">Auto ('+esc(r.prevShort)+')</span>':'';
-        return '<tr><td><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;"><strong>'+esc(r.storeName)+'</strong><span style="display:inline-flex;gap:2px;"><button type="button" class="copy-mini" data-action="edit" data-id="'+esc(r.id)+'">&#9998;</button><button type="button" class="copy-mini" data-action="delete" data-id="'+esc(r.id)+'">&#128465;</button></span></div></td>'
+        return '<tr><td><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;"><div><strong>'+esc(r.storeName)+'</strong>'+renderIdChipsHTML(r,dupStoreMap,dupPosMap)+'</div><span style="display:inline-flex;gap:2px;"><button type="button" class="copy-mini" data-action="edit" data-id="'+esc(r.id)+'">&#9998;</button><button type="button" class="copy-mini" data-action="delete" data-id="'+esc(r.id)+'">&#128465;</button></span></div></td>'
           +'<td>'+cellCopy(formatMoneyHTML(r.target,false), r.storeName+' Target: '+formatMoneyText(r.target), 'Target')+'</td>'
           +'<td>'+cellCopy(achCell, r.storeName+' Achievement: '+formatMoneyText(r.achievement), 'Achievement')+'</td>'
           +'<td>'+cellCopy('<div class="stack-right">'+formatMoneyHTML(r.lastMonth,false)+lmTag+'</div>', r.storeName+' LM: '+formatMoneyText(r.lastMonth), 'Last Month')+'</td>'
@@ -1088,7 +1278,7 @@ document.addEventListener('DOMContentLoaded', function(){
       function tile(l,h,lm,cv){ return '<div class="compare-tile"><div><div class="compare-label">'+esc(l)+'</div><div class="compare-val num">'+h+'</div><div class="compare-sub num">LM: '+esc(lm)+'</div></div><button type="button" class="btn-icon" data-copy="'+esc(cv)+'">&#128203;</button></div>'; }
       cardViewContainer.innerHTML = rows.map(function(r){
         var p=r.target>0?Math.min(100,(r.achievement/r.target)*100):0;
-        return '<div class="store-card"><div class="store-card-head"><div><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><strong style="font-size:15px;">'+esc(r.storeName)+'</strong>'+pctBadge(r.achievement,r.target)+'</div><div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Target: <strong class="num">'+formatMoneyText(r.target)+'</strong></div></div><div style="display:flex;gap:4px;"><button type="button" class="btn btn-soft btn-sm" data-action="copy-row" data-id="'+esc(r.id)+'">Copy</button><button type="button" class="btn-icon" data-action="edit" data-id="'+esc(r.id)+'">&#9998;</button><button type="button" class="btn-icon danger" data-action="delete" data-id="'+esc(r.id)+'">&#128465;</button></div></div><div class="progress-track"><div class="progress-fill" style="width:'+p+'%"></div></div><div class="compare-grid">'
+        return '<div class="store-card"><div class="store-card-head"><div><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><strong style="font-size:15px;">'+esc(r.storeName)+'</strong>'+pctBadge(r.achievement,r.target)+'</div>'+renderIdChipsHTML(r,dupStoreMap,dupPosMap)+'<div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Target: <strong class="num">'+formatMoneyText(r.target)+'</strong></div></div><div style="display:flex;gap:4px;"><button type="button" class="btn btn-soft btn-sm" data-action="copy-row" data-id="'+esc(r.id)+'">Copy</button><button type="button" class="btn-icon" data-action="edit" data-id="'+esc(r.id)+'">&#9998;</button><button type="button" class="btn-icon danger" data-action="delete" data-id="'+esc(r.id)+'">&#128465;</button></div></div><div class="progress-track"><div class="progress-fill" style="width:'+p+'%"></div></div><div class="compare-grid">'
           +tile('Achievement',formatMoneyHTML(r.achievement,true),formatMoneyText(r.lastMonth),r.storeName+' Ach: '+formatMoneyText(r.achievement))
           +tile('NBFC',formatMoneyHTML(r.nbfc,true),formatMoneyText(r.lastMonthNbfc),r.storeName+' NBFC: '+formatMoneyText(r.nbfc))
           +tile('Paytm',formatMoneyHTML(r.paytm,true),formatMoneyText(r.lastMonthPaytm),r.storeName+' Paytm: '+formatMoneyText(r.paytm))
@@ -1099,11 +1289,12 @@ document.addEventListener('DOMContentLoaded', function(){
     }
   }
 
-  function renderHistory(){
+  function renderHistory(dupStoreMap, dupPosMap){
     historyMonthTitle.textContent = formatMonthLabel(activeMonth);
     var prevVal = historyStoreFilter.value||'all';
     historyStoreFilter.innerHTML = '<option value="all">All Stores</option>' + stores.map(function(s){
-      return '<option value="'+esc(s.id)+'"'+(prevVal===s.id?' selected':'')+'>'+esc(s.storeName)+'</option>';
+      var ids=getStoreIds(s), lbl=ids.length?(s.storeName+' ('+ids.slice(0,2).join(', ')+(ids.length>2?' +':'')+')'):s.storeName;
+      return '<option value="'+esc(s.id)+'"'+(prevVal===s.id?' selected':'')+'>'+esc(lbl)+'</option>';
     }).join('');
     var fid=historyStoreFilter.value, logs=getMonthLogs(activeMonth);
     if(fid!=='all') logs=logs.filter(function(l){ return l.storeId===fid; });
@@ -1118,26 +1309,29 @@ document.addEventListener('DOMContentLoaded', function(){
       return '<div class="card" style="overflow:hidden;"><div class="history-day-bar"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;"><strong style="font-size:14px;">&#128197; '+formatDateDDMMYYYY(d)+'</strong><span class="num" style="font-size:12px;color:var(--text-muted);">Ach: <strong style="color:var(--text);">'+formatINR(dA)+'</strong> &bull; NBFC: '+formatINR(dN)+' &bull; Paytm: '+formatINR(dP)+' &bull; Apple: '+formatInt(dAp)+'</span></div><button type="button" class="btn btn-soft btn-sm" data-copy-day="'+esc(d)+'">Copy Day Report</button></div>'
         + list.map(function(l){
           var st=stores.find(function(s){ return s.id===l.storeId; });
-          return '<div class="history-row"><div><strong style="font-size:13.5px;">'+esc(st?st.storeName:'Store')+'</strong><div class="num" style="font-size:12px;color:var(--text-muted);margin-top:2px;">Ach: <strong style="color:var(--text);">'+formatINR(l.achievement)+'</strong> | NBFC: '+formatINR(l.nbfc)+' | Paytm: '+formatINR(l.paytm)+' | Apple: '+formatInt(l.appleCount)+'</div></div><div style="display:flex;gap:6px;"><button type="button" class="btn btn-outline btn-sm" data-edit-day="'+esc(d)+'">Edit</button><button type="button" class="btn btn-rose-outline btn-sm" data-delete-log="'+esc(l.id)+'">Delete</button></div></div>';
+          return '<div class="history-row"><div><strong style="font-size:13.5px;">'+esc(st?st.storeName:'Store')+'</strong>'+(st?renderIdChipsHTML(st,dupStoreMap,dupPosMap):'')+'<div class="num" style="font-size:12px;color:var(--text-muted);margin-top:3px;">Ach: <strong style="color:var(--text);">'+formatINR(l.achievement)+'</strong> | NBFC: '+formatINR(l.nbfc)+' | Paytm: '+formatINR(l.paytm)+' | Apple: '+formatInt(l.appleCount)+'</div></div><div style="display:flex;gap:6px;"><button type="button" class="btn btn-outline btn-sm" data-edit-day="'+esc(d)+'">Edit</button><button type="button" class="btn btn-rose-outline btn-sm" data-delete-log="'+esc(l.id)+'">Delete</button></div></div>';
         }).join('') + '</div>';
     }).join('');
   }
 
   function renderAll(){
+    var dupStoreMap=getDuplicateIdMap(getStoreIds), dupPosMap=getDuplicateIdMap(getPosIds);
     activeMonthInput.value=activeMonth; formattedMonthLabel.textContent=formatMonthLabel(activeMonth);
     activeDateInput.value=activeDate; formattedDateLabel.textContent=formatDateDDMMYYYY(activeDate);
     navTabDaily.classList.toggle('active', activeTab==='daily');
     navTabMonthly.classList.toggle('active', activeTab==='monthly');
     navTabHistory.classList.toggle('active', activeTab==='history');
     if(stores.length===0){
+      dupBanner.classList.add('hidden');
       emptyState.classList.remove('hidden'); panelDaily.classList.add('hidden'); panelMonthly.classList.add('hidden'); panelHistory.classList.add('hidden'); return;
     }
+    renderDuplicateBanner(dupStoreMap, dupPosMap);
     emptyState.classList.add('hidden');
     panelDaily.classList.toggle('hidden', activeTab!=='daily');
     panelMonthly.classList.toggle('hidden', activeTab!=='monthly');
     panelHistory.classList.toggle('hidden', activeTab!=='history');
     renderKPIs(computeTotals(getMonthlyRows(activeMonth)));
-    if(activeTab==='daily') renderDaily(); else if(activeTab==='monthly') renderMonthly(); else renderHistory();
+    if(activeTab==='daily') renderDaily(dupStoreMap, dupPosMap); else if(activeTab==='monthly') renderMonthly(); else renderHistory(dupStoreMap, dupPosMap);
   }
 
   // LISTENERS
@@ -1188,8 +1382,6 @@ document.addEventListener('DOMContentLoaded', function(){
   $('copyDailyReportBtn').addEventListener('click', function(){ copyText(fmtDailyReport(activeDate),'Daily report copied!'); });
 
   function onMonthlyClick(e){
-    var cb=e.target.closest('button[data-copy]');
-    if(cb){ copyText(cb.getAttribute('data-copy'),'Copied!'); return; }
     var ab=e.target.closest('button[data-action]'); if(!ab) return;
     var act=ab.getAttribute('data-action'), id=ab.getAttribute('data-id');
     if(act==='copy-row'){ var r=getMonthlyRows(activeMonth).find(function(x){ return x.id===id; }); if(r) copyText(fmtStoreReport(r), r.storeName+' copied!'); }
@@ -1218,7 +1410,7 @@ document.addEventListener('DOMContentLoaded', function(){
     copyText(parts.join('\n'),'Full report copied!');
   });
 
-  historyStoreFilter.addEventListener('change', renderHistory);
+  historyStoreFilter.addEventListener('change', function(){ renderHistory(getDuplicateIdMap(getStoreIds), getDuplicateIdMap(getPosIds)); });
   historyList.addEventListener('click', function(e){
     var c=e.target.closest('button[data-copy-day]'); if(c){ copyText(fmtDailyReport(c.getAttribute('data-copy-day')),'Day report copied!'); return; }
     var ed=e.target.closest('button[data-edit-day]'); if(ed){ activeDate=ed.getAttribute('data-edit-day'); activeMonth=activeDate.slice(0,7); activeTab='daily'; renderAll(); return; }
@@ -1231,16 +1423,22 @@ document.addEventListener('DOMContentLoaded', function(){
   }
   $('exportMonthlyCsvBtn').addEventListener('click', function(){
     var rows=getMonthlyRows(activeMonth); if(!rows.length){ showToast('No stores to export.','info'); return; }
-    var head=['Store Name','Target','Achievement','Achievement %','Last Month','NBFC','Last Month NBFC','Paytm','Last Month Paytm','Apple Count','Last Month Apple'];
-    var lines=rows.map(function(r){ var p=r.target>0?((r.achievement/r.target)*100).toFixed(1)+'%':'0.0%'; return ['"'+r.storeName.replace(/"/g,'""')+'"',r.target,r.achievement,p,r.lastMonth,r.nbfc,r.lastMonthNbfc,r.paytm,r.lastMonthPaytm,r.appleCount,r.lastMonthApple].join(','); });
+    var head=['Store Name','Store IDs','POS IDs','Target','Achievement','Achievement %','Last Month','NBFC','Last Month NBFC','Paytm','Last Month Paytm','Apple Count','Last Month Apple'];
+    var lines=rows.map(function(r){
+      var p=r.target>0?((r.achievement/r.target)*100).toFixed(1)+'%':'0.0%';
+      return [csvCell(r.storeName), csvCell(r.storeIds.join(', ')), csvCell(r.posIds.join(', ')), r.target, r.achievement, p, r.lastMonth, r.nbfc, r.lastMonthNbfc, r.paytm, r.lastMonthPaytm, r.appleCount, r.lastMonthApple].join(',');
+    });
     downloadFile('monthly-summary-'+activeMonth+'.csv', [head.join(',')].concat(lines).join('\n'), 'text/csv;charset=utf-8;');
     showToast('Monthly CSV downloaded!','success');
   });
   $('exportDailyCsvBtn').addEventListener('click', function(){
     var logs=getMonthLogs(activeMonth).sort(function(a,b){ return a.date.localeCompare(b.date); });
     if(!logs.length){ showToast('No daily entries.','info'); return; }
-    var head=['Date','Store Name','Achievement','NBFC','Paytm','Apple Count'];
-    var lines=logs.map(function(l){ var st=stores.find(function(s){ return s.id===l.storeId; }); return [formatDateDDMMYYYY(l.date),'"'+(st?st.storeName:'Store').replace(/"/g,'""')+'"',l.achievement,l.nbfc,l.paytm,l.appleCount].join(','); });
+    var head=['Date','Store Name','Store IDs','POS IDs','Achievement','NBFC','Paytm','Apple Count'];
+    var lines=logs.map(function(l){
+      var st=stores.find(function(s){ return s.id===l.storeId; });
+      return [formatDateDDMMYYYY(l.date), csvCell(st?st.storeName:'Store'), csvCell(st?getStoreIds(st).join(', '):''), csvCell(st?getPosIds(st).join(', '):''), l.achievement, l.nbfc, l.paytm, l.appleCount].join(',');
+    });
     downloadFile('daily-sales-'+activeMonth+'.csv', [head.join(',')].concat(lines).join('\n'), 'text/csv;charset=utf-8;');
     showToast('Daily CSV downloaded!','success');
   });
